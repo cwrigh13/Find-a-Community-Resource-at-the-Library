@@ -1,41 +1,45 @@
 # Find a Community Resource at the Library
 
-[Find a Community Resource at the Library](https://cwrigh13.github.io/Find-a-Community-Resource-at-the-Library/ "Find a Community Resource at the Library") is an accessible, multilingual web application designed to help Georges River Libraries customers find local community services. This tool features a dynamic map and a filterable list directory, making it easy to locate support organisations based on language and service category.
+A map and directory of local community services, built as a concept for Georges River Libraries customers and staff. It is a prototype only, not an official council service.
 
-## **Features**
+Live site: https://cwrigh13.github.io/Find-a-Community-Resource-at-the-Library/ (published from the `main` branch).
 
-* **Interactive Map:** Visualise the locations of community services on an interactive map, powered by Leaflet.js.
+## What it does
 
-* **Dual Filtering System:** Easily filter services by:
+- **Map and list.** 36 organisations shown on a Leaflet map (OpenStreetMap tiles) and in a list beside it. Organisations with no fixed address appear in the list only.
+- **Category filter.** 20 categories, including First Nations, Health & Wellbeing, Housing & Homelessness, Legal Support, Seniors and Multicultural.
+- **Interface languages.** English, Mandarin, Cantonese, Nepali, Italian and Greek. Choosing a language translates the headings, buttons and organisation descriptions. The translations have not all been checked by native speakers.
+- **Contact details and QR codes.** Each organisation shows its address, phone and email, and a QR code for its website.
+- **Offline cache.** A service worker caches the page and its libraries after the first visit.
 
-* **Language:** Select from multiple languages to find services that cater to specific linguistic needs. English-language services are always displayed as a baseline.
+## Limitations
 
-* **Category:** Choose from a comprehensive list of service categories (e.g., First Nations, Health & Wellbeing, Youth Services).
+- **The language buttons translate the interface; they do not filter services.** Every organisation is currently recorded as offering services in English only. Filtering by language needs real data on which services are offered in which languages.
+- **Locations are approximate.** Several organisations share a placeholder Hurstville coordinate, so their pins sit on top of each other (and are too close together to tap reliably), and six have no map location.
+- **Contact details were compiled in August 2025** and have not been re-checked since. Check them before relying on them.
 
-* **Dynamic Content:** The map pins and the service directory list update instantly based on your filter selections.
+## Run it locally
 
-* **Service Directory:** A scrollable list provides an alternative, accessible view of the filtered organisations, perfect for services without a fixed physical address.
+It is a static page with no build step. Serve the folder with any web server, for example:
 
-* **Detailed Information Cards:** Each organisation in the list and on the map has a detailed card displaying:
+```
+python3 -m http.server 8000
+```
 
-   * Name & Description
-   * Address, Phone & Email
-   * A scannable QR Code that links directly to the organisation's website.
+then open http://localhost:8000/. (Opening `index.html` directly from disk works for the page, but the service worker needs a server.)
 
-* **Multilingual Interface:** The entire user interface, including headings, buttons, and service descriptions, is pre-translated and updates instantly when a new language is selected.
+## Publish to GitHub Pages
 
-* **Animated Header:** The main title dynamically scrolls through the available service categories to showcase the breadth of resources.
+GitHub Actions is not used. In the repository, go to Settings, Pages, and set the source to "Deploy from a branch", branch `main`, folder `/ (root)`.
 
-* **Responsive Design:** The layout is designed with a two-column view for desktops and gracefully adapts to a single-column view on smaller screens for a seamless mobile experience.
+## Files
 
-## **Technologies Used**
+- `index.html` - page, styles, organisation data, filters, map and translations (inline script).
+- `script.js` - QR code helper used by the inline script.
+- `styles.css` - shared styles.
+- `service-worker.js`, `manifest.json` - offline cache and install details.
+- `lib/` - Leaflet 1.9.4, qrcode-generator and the Work Sans font, served locally.
 
-**HTML5:** For the core structure of the application.
+## Licence
 
-**CSS3:** For all styling, including the responsive two-column layout and interactive button effects.
-
-**JavaScript (ES6):** For all application logic, including filtering, map interactions, and dynamic content updates.
-
-**Leaflet.js:** An open-source JavaScript library for interactive maps.
-
-**qrcode.js:** A library for generating QR codes directly in the browser.
+MIT. See [LICENSE](LICENSE). Map data © OpenStreetMap contributors.

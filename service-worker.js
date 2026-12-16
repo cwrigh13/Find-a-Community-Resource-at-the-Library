@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 /**
  * Service Worker for Community Resources Finder
  * 
@@ -6,18 +5,19 @@
  * Caches essential resources and enables the app to work without internet.
  */
 
-const CACHE_NAME = 'community-resources-v1';
+const CACHE_NAME = 'community-resources-v2';
+// Relative paths, so the cache works when the site is served from a
+// sub-folder such as /Find-a-Community-Resource-at-the-Library/.
 const STATIC_ASSETS = [
-    '/',
-    '/index.html',
-    '/script.js',
-    '/styles.css',
-    '/security-implementation.js',
-    '/lib/leaflet.js',
-    '/lib/leaflet.css',
-    '/lib/qrcode.js',
-    '/lib/work-sans.css',
-    '/assets/images/logo.png'
+    './',
+    './index.html',
+    './script.js',
+    './styles.css',
+    './lib/leaflet.js',
+    './lib/leaflet.css',
+    './lib/qrcode.js',
+    './lib/work-sans.css',
+    './assets/images/logo.png'
 ];
 
 // Install event - cache static assets
@@ -55,7 +55,8 @@ self.addEventListener('fetch', event => {
             .catch(() => {
                 // Fallback for offline HTML requests
                 if (event.request.destination === 'document') {
-                    return caches.match('/index.html');
+                    return caches.match('./index.html');
                 }
             })
     );
+});

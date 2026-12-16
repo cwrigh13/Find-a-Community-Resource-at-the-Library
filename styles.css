@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 /* --- Brand Colors --- */
 :root {
     --bg-color: #F9FAFB;
@@ -186,7 +185,7 @@ body {
 }
 
 .filter-button.active {
-    background-color: #00A99D;
+    background-color: #007A70;
 }
 
 .filter-button.active .lang-native,
@@ -507,3 +506,4 @@ body {
     .filter-button {
         padding: 0.5rem 0.8rem;
     }
+}
