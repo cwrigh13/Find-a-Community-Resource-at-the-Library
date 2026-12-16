@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,8 +8,6 @@
     <!-- Security Meta Tags -->
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta http-equiv="X-Frame-Options" content="DENY">
-    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
     
     <!-- PWA Meta Tags -->
     <meta name="theme-color" content="#00A99D">
@@ -47,27 +45,27 @@
                     <div class="filter-group">
                         <h2 class="filter-heading" data-translate-key="headingSelectLanguage">Select your language:</h2>
                         <div id="language-filters" class="button-grid">
-                            <button class="filter-button active single-line" data-filter="English">
+                            <button type="button" aria-pressed="true" class="filter-button active single-line" data-filter="English">
                                 <span class="lang-main">English</span>
                             </button>
-                            <button class="filter-button" data-filter="Mandarin">
-                                <span class="lang-native">普通话</span>
+                            <button type="button" aria-pressed="false" class="filter-button" data-filter="Mandarin">
+                                <span class="lang-native" lang="zh-Hans">普通话</span>
                                 <span class="lang-main">Mandarin</span>
                             </button>
-                            <button class="filter-button" data-filter="Cantonese">
-                                <span class="lang-native">粤语</span>
+                            <button type="button" aria-pressed="false" class="filter-button" data-filter="Cantonese">
+                                <span class="lang-native" lang="zh-Hans">粤语</span>
                                 <span class="lang-main">Cantonese</span>
                             </button>
-                            <button class="filter-button" data-filter="Nepali">
-                                <span class="lang-native">नेपाली</span>
+                            <button type="button" aria-pressed="false" class="filter-button" data-filter="Nepali">
+                                <span class="lang-native" lang="ne">नेपाली</span>
                                 <span class="lang-main">Nepali</span>
                             </button>
-                            <button class="filter-button" data-filter="Italian">
-                                <span class="lang-native">Italiano</span>
+                            <button type="button" aria-pressed="false" class="filter-button" data-filter="Italian">
+                                <span class="lang-native" lang="it">Italiano</span>
                                 <span class="lang-main">Italian</span>
                             </button>
-                            <button class="filter-button" data-filter="Greek">
-                                <span class="lang-native">Ελληνικά</span>
+                            <button type="button" aria-pressed="false" class="filter-button" data-filter="Greek">
+                                <span class="lang-native" lang="el">Ελληνικά</span>
                                 <span class="lang-main">Greek</span>
                             </button>
                         </div>
@@ -75,44 +73,65 @@
                     <div class="filter-group">
                         <h2 class="filter-heading" data-translate-key="headingChooseCategory">Choose a Category:</h2>
                         <div id="community-filters" class="button-grid">
-                            <button class="filter-button active single-line" data-filter="First Nations">
+                            <button type="button" aria-pressed="true" class="filter-button active single-line" data-filter="First Nations">
                                 <span class="lang-main" data-translate-key="catFirstNations">First Nations</span>
                             </button>
-                            <button class="filter-button single-line" data-filter="Arts">
+                            <button type="button" aria-pressed="false" class="filter-button single-line" data-filter="Arts">
                                 <span class="lang-main" data-translate-key="catArts">Arts</span>
                             </button>
-                            <button class="filter-button single-line" data-filter="Youth">
+                            <button type="button" aria-pressed="false" class="filter-button single-line" data-filter="Youth">
                                 <span class="lang-main" data-translate-key="catYouth">Youth</span>
                             </button>
-                            <button class="filter-button single-line" data-filter="Health & Wellbeing">
+                            <button type="button" aria-pressed="false" class="filter-button single-line" data-filter="Health & Wellbeing">
                                 <span class="lang-main" data-translate-key="catHealth">Health & Wellbeing</span>
                             </button>
-                            <button class="filter-button single-line" data-filter="Carers Support Services">
+                            <button type="button" aria-pressed="false" class="filter-button single-line" data-filter="Carers Support Services">
                                 <span class="lang-main" data-translate-key="catCarers">Carers Support Services</span>
                             </button>
-                            <button class="filter-button single-line" data-filter="Children & Families">
+                            <button type="button" aria-pressed="false" class="filter-button single-line" data-filter="Children & Families">
                                 <span class="lang-main" data-translate-key="catChildrenFamilies">Children & Families</span>
                             </button>
-                            <button class="filter-button single-line" data-filter="Community Support">
+                            <button type="button" aria-pressed="false" class="filter-button single-line" data-filter="Community Support">
                                 <span class="lang-main" data-translate-key="catCommunitySupport">Community Support</span>
                             </button>
-                            <button class="filter-button single-line" data-filter="Disability Services">
+                            <button type="button" aria-pressed="false" class="filter-button single-line" data-filter="Disability Services">
                                 <span class="lang-main" data-translate-key="catDisability">Disability Services</span>
                             </button>
-                            <button class="filter-button single-line" data-filter="Domestic Violence">
+                            <button type="button" aria-pressed="false" class="filter-button single-line" data-filter="Domestic Violence">
                                 <span class="lang-main" data-translate-key="catDomesticViolence">Domestic Violence</span>
                             </button>
-                            <button class="filter-button single-line" data-filter="Food & Emergency Support">
+                            <button type="button" aria-pressed="false" class="filter-button single-line" data-filter="Drug & Alcohol">
+                                <span class="lang-main" data-translate-key="catDrugAlcohol">Drug & Alcohol</span>
+                            </button>
+                            <button type="button" aria-pressed="false" class="filter-button single-line" data-filter="Education, Training & Employment">
+                                <span class="lang-main" data-translate-key="catEducation">Education, Training & Employment</span>
+                            </button>
+                            <button type="button" aria-pressed="false" class="filter-button single-line" data-filter="Food & Emergency Support">
                                 <span class="lang-main" data-translate-key="catFood">Food & Emergency Support</span>
                             </button>
-                            <button class="filter-button single-line" data-filter="Government Departments">
+                            <button type="button" aria-pressed="false" class="filter-button single-line" data-filter="Government Departments">
                                 <span class="lang-main" data-translate-key="catGovernment">Government Departments</span>
                             </button>
-                            <button class="filter-button single-line" data-filter="LGBTQIA+">
+                            <button type="button" aria-pressed="false" class="filter-button single-line" data-filter="Housing & Homelessness">
+                                <span class="lang-main" data-translate-key="catHousing">Housing & Homelessness</span>
+                            </button>
+                            <button type="button" aria-pressed="false" class="filter-button single-line" data-filter="LGBTQIA+">
                                 <span class="lang-main" data-translate-key="catLgbtqia">LGBTQIA+</span>
                             </button>
-                            <button class="filter-button single-line" data-filter="Multicultural">
+                            <button type="button" aria-pressed="false" class="filter-button single-line" data-filter="Legal Support">
+                                <span class="lang-main" data-translate-key="catLegal">Legal Support</span>
+                            </button>
+                            <button type="button" aria-pressed="false" class="filter-button single-line" data-filter="Multicultural">
                                 <span class="lang-main" data-translate-key="catMulticultural">Multicultural</span>
+                            </button>
+                            <button type="button" aria-pressed="false" class="filter-button single-line" data-filter="Police & Emergency Services">
+                                <span class="lang-main" data-translate-key="catPolice">Police & Emergency Services</span>
+                            </button>
+                            <button type="button" aria-pressed="false" class="filter-button single-line" data-filter="Seniors">
+                                <span class="lang-main" data-translate-key="catSeniors">Seniors</span>
+                            </button>
+                            <button type="button" aria-pressed="false" class="filter-button single-line" data-filter="Transport">
+                                <span class="lang-main" data-translate-key="catTransport">Transport</span>
                             </button>
                         </div>
 
@@ -132,13 +151,10 @@
         </main>
     </div>
 
-    <!-- Local Fonts - SRI temporarily disabled for testing -->
+    <!-- Local fonts -->
     <link rel="stylesheet" href="lib/work-sans.css">
 
-    <!-- Security Implementation -->
-    <script src="security-implementation.js"></script>
-    
-    <!-- Local JavaScript libraries (SRI temporarily disabled for testing) -->
+    <!-- Local JavaScript libraries; script.js holds the QR code helper -->
     <script src="lib/leaflet.js"></script>
     <script src="lib/qrcode.js"></script>
     <script src="script.js"></script>
@@ -149,7 +165,7 @@
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/service-worker.js')
+                navigator.serviceWorker.register('./service-worker.js')
                     .then(registration => console.log('SW registered:', registration))
                     .catch(error => console.log('SW registration failed:', error));
             });
@@ -312,7 +328,7 @@
         }
 
         .filter-button.active {
-            background-color: #00A99D;
+            background-color: #007A70; /* darker teal: 4.5:1 or better with white text */
         }
         
         .filter-button.active .lang-native,
@@ -555,6 +571,8 @@
         const scrollingCategory = document.getElementById('scrolling-category');
         
         let selectedLanguage = 'English';
+        // BCP 47 tags so screen readers pronounce the translated interface correctly
+        const LANGUAGE_TAGS = { English: 'en-AU', Mandarin: 'zh-Hans', Cantonese: 'yue-Hant', Nepali: 'ne', Italian: 'it', Greek: 'el' };
         let selectedCommunity = 'First Nations';
         let originalTexts = {};
 
@@ -589,7 +607,7 @@
             }
         }
         
-        // QR code generation is now handled by script.js
+        // QR codes come from generateQrCode() in script.js
         
         // --- TRANSLATION LOGIC ---
         function storeOriginalTexts() {
@@ -694,12 +712,16 @@
                     const filterValue = button.getAttribute('data-filter');
                     
                     if (container.querySelector('.active')) {
-                        container.querySelector('.active').classList.remove('active');
+                        const previous = container.querySelector('.active');
+                        previous.classList.remove('active');
+                        previous.setAttribute('aria-pressed', 'false');
                     }
                     button.classList.add('active');
+                    button.setAttribute('aria-pressed', 'true');
                     
                     if (filterType === 'language') {
                         selectedLanguage = filterValue;
+                        document.documentElement.lang = LANGUAGE_TAGS[selectedLanguage] || 'en-AU';
                         applyTranslations(selectedLanguage);
                     } else if (filterType === 'community') {
                         selectedCommunity = filterValue;
