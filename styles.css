@@ -84,6 +84,17 @@ body {
     padding: 1.25rem;
 }
 
+.panel-footer {
+    margin-top: auto;
+    padding: 0 1.25rem 1.25rem;
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+.panel-footer a {
+    color: inherit;
+}
+
 /* --- Page Title Styles --- */
 .page-title {
     text-align: left;

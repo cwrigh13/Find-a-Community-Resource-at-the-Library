@@ -40,6 +40,10 @@ GitHub Actions is not used. In the repository, go to Settings, Pages, and set th
 - `service-worker.js`, `manifest.json` - offline cache and install details.
 - `lib/` - Leaflet 1.9.4, qrcode-generator and the Work Sans font, served locally.
 
+## Author
+
+Built by [Court Laszlo Wright](https://www.cwrigh13.com/).
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE). Map data © OpenStreetMap contributors.
