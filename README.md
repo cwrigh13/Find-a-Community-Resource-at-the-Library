@@ -6,17 +6,18 @@ Live site: https://cwrigh13.github.io/Find-a-Community-Resource-at-the-Library/ 
 
 ## What it does
 
-- **Map and list.** 36 organisations shown on a Leaflet map (OpenStreetMap tiles) and in a list beside it. Organisations with no fixed address appear in the list only.
+- **Map and list.** 36 organisations shown on a Leaflet map (OpenStreetMap tiles) and in a list beside it. Organisations with no pin appear in the list only.
 - **Category filter.** 20 categories, including First Nations, Health & Wellbeing, Housing & Homelessness, Legal Support, Seniors and Multicultural.
 - **Interface languages.** English, Mandarin, Cantonese, Nepali, Italian and Greek. Choosing a language translates the headings, buttons and organisation descriptions. The translations have not all been checked by native speakers.
-- **Contact details and QR codes.** Each organisation shows its address, phone and email, and a QR code for its website.
-- **Offline cache.** A service worker caches the page and its libraries after the first visit.
+- **Contact details.** Tap to call, email, open the website or get directions (directions open Google Maps). Larger screens also show a QR code for each website.
+- **Domestic Violence safety panel.** A button that leaves the site quickly, plus links to call 000 and the TIS National interpreter line.
+- **Offline copy.** A service worker saves the page and its libraries. It always checks for a newer version first and uses the saved copy only when there is no connection. Map tiles are not saved.
 
 ## Limitations
 
 - **The language buttons translate the interface; they do not filter services.** Every organisation is currently recorded as offering services in English only. Filtering by language needs real data on which services are offered in which languages.
-- **Locations are approximate.** Several organisations share a placeholder Hurstville coordinate, so their pins sit on top of each other (and are too close together to tap reliably), and six have no map location.
-- **Contact details were compiled in August 2025** and have not been re-checked since. Check them before relying on them.
+- **Not every address has a pin.** Positions come from OpenStreetMap. Some are placed on the right street rather than the exact building. Eight entries had no reliable position and are listed without a pin: Kurranulla, the three 3Bridges entries, Kogarah Storehouse, Advance Diversity Services, Hurstville Police Station and PCYC St George.
+- **Contact details were checked on 31 December 2026.** Services move and change numbers, so check them again regularly. These could not be fully confirmed on the organisation's own website: 3Bridges Burrbangana Program, Kingsgrove Community Aid Centre, Salvation Army Hurstville, Headspace Hurstville and Shopfront Arts Co-op.
 
 ## Run it locally
 
@@ -34,9 +35,9 @@ GitHub Actions is not used. In the repository, go to Settings, Pages, and set th
 
 ## Files
 
-- `index.html` - page, styles, organisation data, filters, map and translations (inline script).
+- `index.html` - page, organisation data, filters, map and translations (inline script).
 - `script.js` - QR code helper used by the inline script.
-- `styles.css` - shared styles.
+- `styles.css` - all styles, including the phone layout.
 - `service-worker.js`, `manifest.json` - offline cache and install details.
 - `lib/` - Leaflet 1.9.4, qrcode-generator and the Work Sans font, served locally.
 
