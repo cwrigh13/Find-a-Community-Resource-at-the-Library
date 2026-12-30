@@ -566,7 +566,7 @@ button:focus-visible,
     }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
     .app-layout {
         padding: 0.5rem;
     }

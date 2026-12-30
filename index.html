@@ -387,6 +387,11 @@
 
             const uniquePartners = [...new Map(filteredPartners.map(item => [item['name'], item])).values()];
 
+            // With no pins to show, the list takes the space instead of an empty map
+            const pins = uniquePartners.filter(p => p.lat && p.lng).map(p => [p.lat, p.lng]);
+            document.querySelector('.main-panel').classList.toggle('no-pins', pins.length === 0);
+            map.invalidateSize({ animate: false });
+
             uniquePartners.forEach((partner, index) => {
                 const description = (partner.description[selectedLanguage] || partner.description['English']);
                 const detailsHTML = contactDetailsHTML(partner, currentTranslations);
@@ -415,37 +420,24 @@
                 if (partner.lat && partner.lng) {
                     const marker = L.marker([partner.lat, partner.lng], { title: partner.name, alt: partner.name }).addTo(markerLayer);
                     
-                    const popupQrCodeId = `popup-qrcode-${index}`;
-                    const popupContent = `
+                    // Built in full, QR code included, so the map can make room for all of it
+                    const popup = document.createElement('div');
+                    popup.innerHTML = `
                         <h3 lang="en-AU">${partner.name}</h3>
                         <p class="popup-description">${description}</p>
                         <div class="popup-details">
                             ${detailsHTML}
                         </div>
-                        <div class="popup-qr-code" id="${popupQrCodeId}"></div>
+                        <div class="popup-qr-code"></div>
                     `;
-                    marker.bindPopup(popupContent);
-
-                    // Generate QR code when the popup is opened
-                    marker.on('popupopen', () => {
-                        const qrContainer = document.getElementById(popupQrCodeId);
-                        if (qrContainer && typeof generateQrCode === 'function') {
-                            // Clear existing content
-                            qrContainer.innerHTML = '';
-                            // Add new QR code
-                            const qrElement = generateQrCode(partner.website);
-                            qrContainer.appendChild(qrElement);
-                        }
-                    });
+                    popup.querySelector('.popup-qr-code').appendChild(generateQrCode(partner.website));
+                    // Taller details scroll inside the popup instead of running off the map
+                    marker.bindPopup(popup, { maxHeight: Math.max(map.getSize().y - 90, 120) });
                 }
             });
 
             // Keep every pin for the chosen category in view, whatever the screen size
-            const pins = markerLayer.getLayers().map(marker => marker.getLatLng());
-            // With no pins to show, the list takes the space instead of an empty map
-            document.querySelector('.main-panel').classList.toggle('no-pins', pins.length === 0);
             if (pins.length > 0) {
-                map.invalidateSize({ animate: false });
                 map.fitBounds(pins, { padding: [40, 40], maxZoom: 14, animate: false });
             }
 
