@@ -42,10 +42,37 @@ body {
     top: 6px;
 }
 
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+a:focus-visible,
+button:focus-visible,
+.leaflet-marker-icon:focus-visible {
+    outline: 3px solid var(--darkTeal);
+    outline-offset: 2px;
+}
+
+.organisation-item a,
+.popup-details a,
+.safety-panel a {
+    position: relative; /* contains the visually hidden names */
+    color: var(--darkTeal);
+    overflow-wrap: anywhere;
+}
+
 /* --- Main App Layout --- */
 .app-layout {
     display: flex;
-    min-height: 100vh;
+    height: 100vh;
     padding: 1.5rem;
     gap: 1.5rem;
 }
@@ -87,8 +114,24 @@ body {
 /* --- Page Title Styles --- */
 .page-title {
     text-align: left;
-    margin-bottom: 3rem;
-    height: 95px;
+    margin-bottom: 1.5rem;
+}
+
+.page-title h1 {
+    position: relative;
+    min-height: 106px; /* three lines, so the buttons below do not jump as the title moves */
+}
+
+.title-toggle {
+    margin-top: 0.5rem;
+    padding: 0.35rem 0.6rem;
+    border: 1px solid var(--mediumGrey);
+    border-radius: 6px;
+    background: none;
+    color: var(--darkGreyText);
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
 }
 
 .page-title h1 {
@@ -100,7 +143,7 @@ body {
 }
 
 .page-title .highlight {
-    color: var(--darkTeal); 
+    color: var(--darkTeal);
 }
 
 .page-title .subtitle {
@@ -180,7 +223,7 @@ body {
 }
 
 .filter-button:focus {
-    outline: 2px solid var(--primaryTeal);
+    outline: 3px solid var(--darkTeal);
     outline-offset: 2px;
 }
 
@@ -236,7 +279,7 @@ body {
 }
 
 .clear-filters-button:focus {
-    outline: 2px solid var(--primaryTeal);
+    outline: 3px solid var(--darkTeal);
     outline-offset: 2px;
 }
 
@@ -268,6 +311,10 @@ body {
     background-color: #f0f0f0;
 }
 
+.no-pins .map-container {
+    display: none;
+}
+
 /* --- Organisation List Container --- */
 .list-container {
     height: 40%;
@@ -276,6 +323,10 @@ body {
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.07), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
     display: flex;
     flex-direction: column;
+}
+
+.no-pins .list-container {
+    height: 100%;
 }
 
 .list-container h2 {
@@ -337,6 +388,43 @@ body {
 .item-qr-code img {
     width: 80px;
     height: 80px;
+}
+
+/* --- Safety Panel (Domestic Violence) --- */
+.safety-panel {
+    flex-shrink: 0;
+    margin: 1rem 1.5rem 0;
+    padding: 1rem;
+    border: 2px solid #B91C1C;
+    border-radius: 8px;
+}
+
+.safety-panel[hidden] {
+    display: none;
+}
+
+.safety-panel p {
+    margin: 0.5rem 0 0;
+}
+
+.safety-panel .safety-note {
+    font-size: 0.85rem;
+}
+
+.safety-danger {
+    font-weight: 700;
+}
+
+.quick-exit {
+    min-height: 48px;
+    padding: 0.75rem 1.25rem;
+    border: none;
+    border-radius: 8px;
+    background-color: #B91C1C;
+    color: white;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
 }
 
 /* --- Leaflet Popup Styling --- */
@@ -412,84 +500,93 @@ body {
 }
 
 /* --- Mobile Responsive Design --- */
+/* The page scrolls as one: no fixed heights and no scrolling boxes inside it */
 @media (max-width: 768px) {
     .app-layout {
         flex-direction: column;
+        height: auto;
         padding: 1rem;
         gap: 1rem;
-        height: auto;
-        min-height: 100vh;
     }
-    
+
     .controls-panel {
         width: 100%;
-        order: 1;
-        max-height: none;
+        overflow: visible;
     }
-    
+
     .main-panel {
-        order: 2;
-        height: 70vh;
+        flex: none;
+        gap: 1rem;
     }
-    
+
     .map-container {
-        height: 50%;
+        height: 45vh;
+        min-height: 260px;
     }
-    
-    .list-container {
-        height: 50%;
+
+    .list-container,
+    .no-pins .list-container {
+        height: auto;
     }
-    
+
+    #organisation-list {
+        overflow: visible;
+    }
+
     .page-title h1 {
         font-size: 1.5rem;
+        min-height: 80px;
     }
-    
-    .page-title {
-        height: auto;
-        margin-bottom: 2rem;
-    }
-    
-    .filter-button {
+
+    .filter-button,
+    #community-filters .filter-button {
         min-height: 48px; /* Larger touch targets on mobile */
-        padding: 0.8rem 1rem;
+        padding: 0.6rem 1rem;
     }
-    
+
     .filter-button .lang-native {
         font-size: 1rem;
     }
-    
-    .filter-button .lang-main {
-        font-size: 0.8rem;
+
+    .filter-button .lang-main,
+    #community-filters .filter-button .lang-main {
+        font-size: 0.875rem;
+    }
+
+    .organisation-item p,
+    .popup-details p {
+        font-size: 1rem;
+    }
+
+    .organisation-item a,
+    .popup-details a,
+    .safety-panel a {
+        display: inline-block;
+        padding: 0.6rem 0; /* Room to tap */
     }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
     .app-layout {
         padding: 0.5rem;
     }
-    
+
     .panel-body {
         padding: 1rem;
     }
-    
+
     .filter-button {
-        flex: 1 1 calc(50% - 0.25rem);
-        min-width: 120px;
+        flex: 1 1 auto;
     }
-    
-    #community-filters .filter-button {
-        flex: 1 1 calc(100% - 0.2rem);
+
+    /* A phone cannot scan its own screen; the website link is there instead */
+    .item-qr-code,
+    .popup-qr-code {
+        display: none;
     }
-    
-    .organisation-item {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1rem;
-    }
-    
-    .item-qr-code {
-        margin-left: 0;
-        align-self: center;
+
+    .leaflet-popup-content {
+        width: 240px !important;
     }
 }
 
@@ -498,12 +595,20 @@ body {
     .controls-panel {
         width: 350px;
     }
-    
+
     .page-title h1 {
         font-size: 1.75rem;
     }
-    
+
     .filter-button {
         padding: 0.5rem 0.8rem;
+    }
+}
+
+/* --- Reduced Motion --- */
+@media (prefers-reduced-motion: reduce) {
+    #scrolling-category,
+    .filter-button {
+        transition: none;
     }
 }
